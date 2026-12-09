@@ -42,7 +42,7 @@
       '<p class="coord">' + esc(r.coord) + "</p>" +
       "<p>" + esc(r.line) + "</p>" +
       '<p class="agents">' + who + "</p>" +
-      '<p><a class="text-link" href="areas.html#' + id + '">More on ' + esc(r.group) + "</a></p>";
+      '<p><a class="text-link" href="' + r.url + '">More on ' + esc(r.group) + "</a></p>";
   }
 
   pins.forEach(function (p) {

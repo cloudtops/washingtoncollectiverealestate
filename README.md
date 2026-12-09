@@ -15,7 +15,8 @@ Static site for washingtoncollectiverealestate.com. Deploys as-is on Vercel (no 
 - Hero photo is `assets/img/hero.jpg` (Mount Rainier, Unsplash licence). Swap the file and `site.hero_caption` to change it.
 
 ## Files
-- `index.html`, `team.html`, `areas.html`, `properties.html`, `agents/*.html`: generated, don't hand-edit
+- `index.html`, `team.html`, `areas.html`, `areas/*.html`, `properties.html`, `agents/*.html`: generated, don't hand-edit
+- Area pages come from `groups` in data.json: photo, caption, credit, intro, `focus` (CSS background-position) and optional `align: right` / `title_lines` when the headline would cover the subject of the photo. Area photos are Unsplash (Zhifei Zhou, Ryan Stone, Theo Bickel, Dave Hoefler), credited on each page.
 - `styles.css`, `main.js`: hand-edited
 - `_src/wa-map.js`: Washington outline + county lines (us-atlas, ISC licence, Census boundaries)
 - Fonts are self-hosted: Newsreader and Hanken Grotesk (SIL OFL)

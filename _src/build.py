@@ -2,7 +2,7 @@
 """Builds the Washington Collective site from _src/data.json.
 
 Run from the repo root:  python3 _src/build.py
-Writes index.html, team.html, areas.html, properties.html and agents/<id>.html.
+Writes index.html, team.html, areas.html, areas/<group>.html, properties.html and agents/<id>.html.
 """
 import json, math, re, html
 from pathlib import Path
@@ -20,10 +20,15 @@ regions = D["regions"]
 for r in regions:
     r["agents"] = [i for i in r["agents"] if i in AG]
 sales = [s for s in D["sales"] if SHOW_PH or not s.get("placeholder")]
-GROUPS = []
-for r in regions:
-    if r["group"] not in GROUPS:
-        GROUPS.append(r["group"])
+GROUP_DATA = D["groups"]
+GROUPS = [g["name"] for g in GROUP_DATA]
+GID = {g["name"]: g["id"] for g in GROUP_DATA}
+
+def group_url(gname, root):
+    return f"{root}areas/{GID[gname]}.html"
+
+def region_url(r, root):
+    return f"{group_url(r['group'], root)}#{r['id']}"
 
 # ---- map geometry (shared with assets/js/wa-map.js) ----
 wa = (ROOT / "_src/wa-map.js").read_text()
@@ -49,9 +54,17 @@ def tel(p):
 NAV = [("areas.html", "Areas"), ("team.html", "Agents")] + ([("properties.html", "Sales")] if sales else []) + [("index.html#contact", "Contact")]
 
 def head(title, root, desc, page):
-    nav = "".join(
-        f'<a href="{root}{h}"{" aria-current=page" if h == page else ""}>{t}</a>' for h, t in NAV
-    )
+    cur = lambda h: " aria-current=page" if "#" not in h and h != "index.html" and h.split(".")[0] == page.split(".")[0].split("/")[0] else ""
+    sub = "".join(f'<a href="{group_url(g, root)}">{e(g)}</a>' for g in GROUPS)
+    parts, mparts = [], []
+    for h, t in NAV:
+        if h == "areas.html":
+            parts.append(f'<div class="nav-drop"><a href="{root}{h}"{cur(h)} aria-haspopup="true">{t}</a><div class="nav-menu">{sub}<a class="nav-menu-all" href="{root}{h}">All areas</a></div></div>')
+            mparts.append(f'<a href="{root}{h}">{t}</a><div class="mobile-sub">{sub}</div>')
+        else:
+            parts.append(f'<a href="{root}{h}"{cur(h)}>{t}</a>')
+            mparts.append(f'<a href="{root}{h}">{t}</a>')
+    nav, mnav = "".join(parts), "".join(mparts)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -70,7 +83,7 @@ def head(title, root, desc, page):
   <a class="masthead-call" href="{tel(C['phone'])}">{e(C['phone'])}</a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
 </header>
-<nav id="mobile-nav" class="mobile-nav" hidden>{nav}<a href="{tel(C['phone'])}">Call {e(C['name'].split()[0])}, {e(C['phone'])}</a></nav>
+<nav id="mobile-nav" class="mobile-nav" hidden>{mnav}<a href="{tel(C['phone'])}">Call {e(C['name'].split()[0])}, {e(C['phone'])}</a></nav>
 <main id="main">
 """
 
@@ -133,9 +146,10 @@ def sale_card(s, root):
   {by}
 </article>"""
 
-def map_svg():
+def map_svg(only=None):
     pins = []
     for i, r in enumerate(regions):
+        if only and r["group"] != only: continue
         x, y = proj(r["lat"], r["lon"])
         has = "has-agent" if r["agents"] else "open"
         pins.append(
@@ -154,6 +168,7 @@ def region_payload():
         out[r["id"]] = {
             "name": r["name"], "group": r["group"], "line": r["line"], "coord": coord(r["lat"], r["lon"]),
             "agents": [{"id": a, "name": AG[a]["name"], "ph": bool(AG[a].get("placeholder"))} for a in r["agents"]],
+            "url": region_url(r, ""), "groupUrl": group_url(r["group"], ""),
         }
     return json.dumps(out)
 
@@ -163,8 +178,8 @@ def page_home():
     first = C["name"].split()[0]
     region_lists = ""
     for g in GROUPS:
-        items = "".join(f'<li><a href="areas.html#{r["id"]}">{e(r["name"])}</a></li>' for r in regions if r["group"] == g)
-        region_lists += f'<div class="region-col"><h3>{e(g)}</h3><ul>{items}</ul></div>'
+        items = "".join(f'<li><a href="{region_url(r, "")}">{e(r["name"])}</a></li>' for r in regions if r["group"] == g)
+        region_lists += f'<div class="region-col"><h3><a href="{group_url(g, "")}">{e(g)}</a></h3><ul>{items}</ul></div>'
     sales_html = "".join(sale_card(s, "") for s in sales[:3])
     hero_style = f' style="--hero:url({e(SITE["hero_image"])})"' if SITE.get("hero_image") else ""
     hero_cap = f'<p class="hero-caption">{e(SITE["hero_caption"])}</p>' if SITE.get("hero_caption") else ""
@@ -240,7 +255,7 @@ def page_team():
 
 def page_agent(a):
     rs = agent_regions(a["id"])
-    rlinks = "".join(f'<li><a href="../areas.html#{r["id"]}">{e(r["name"])}</a></li>' for r in rs) or "<li>Region to come</li>"
+    rlinks = "".join(f'<li><a href="{region_url(r, "../")}">{e(r["name"])}</a></li>' for r in rs) or "<li>Region to come</li>"
     bio = "".join(f"<p>{e(p)}</p>" for p in a.get("bio", []))
     lines = []
     if a.get("phone"): lines.append(f'<a href="{tel(a["phone"])}">{e(a["phone"])}</a>')
@@ -263,29 +278,57 @@ def page_agent(a):
 </article>
 """ + foot("../")
 
-def page_areas():
-    blocks = ""
-    for g in GROUPS:
-        rows = ""
-        for r in regions:
-            if r["group"] != g: continue
-            names = ", ".join(
-                f'<a class="{ "is-placeholder-text" if AG[i].get("placeholder") else ""}" href="agents/{i}.html">{e(AG[i]["name"])}</a>' for i in r["agents"]
-            ) or f'Through the network. <a href="{tel(C["phone"])}">Call {e(C["name"].split()[0])}</a>'
-            rows += f"""<li class="area" id="{r['id']}">
+def area_item(r, root):
+    names = ", ".join(
+        f'<a class="{ "is-placeholder-text" if AG[i].get("placeholder") else ""}" href="{root}agents/{i}.html">{e(AG[i]["name"])}</a>' for i in r["agents"]
+    ) or f'Through the network. <a href="{tel(C["phone"])}">Call {e(C["name"].split()[0])}</a>'
+    return f"""<li class="area" id="{r['id']}">
   <h3>{e(r['name'])}</h3>
   <p class="area-coord">{coord(r['lat'], r['lon'])}</p>
   <p>{e(r['line'])}</p>
   <p class="area-agents">{names}</p>
 </li>"""
-        blocks += f'<section class="area-group"><h2>{e(g)}</h2><ul class="area-list">{rows}</ul></section>'
+
+def page_areas():
+    cards = ""
+    for g in GROUP_DATA:
+        towns = ", ".join(r["name"] for r in regions if r["group"] == g["name"])
+        cards += f"""<a class="group-card" href="{group_url(g['name'], '')}">
+  <div class="group-card-photo"><img src="{e(g['image'])}" alt="{e(g['caption'])}" loading="lazy" style="object-position:{e(g.get('focus','center'))}"></div>
+  <h2>{e(g['name'])}</h2>
+  <p>{e(towns)}</p>
+</a>"""
     return head("Areas we serve | The Washington Collective", "", "Regions of Washington State covered by the Washington Collective.", "areas.html") + f"""
 <section class="page-head wrap">
   <h1>Areas we serve</h1>
   <p class="lede">From the San Juans to Walla Walla. If you don't see your town, call anyway; someone in the network will know it.</p>
 </section>
-<div class="wrap">{blocks}</div>
+<section class="wrap group-grid">{cards}</section>
 """ + foot("")
+
+def page_group(g):
+    root = "../"
+    rows = "".join(area_item(r, root) for r in regions if r["group"] == g["name"])
+    others = "".join(f'<a href="{group_url(o["name"], root)}">{e(o["name"])}</a>' for o in GROUP_DATA if o["id"] != g["id"])
+    credit = f'<span class="credit">Photo: {e(g["credit"])} / Unsplash</span>' if g.get("credit") else ""
+    return head(f"{g['name']} | The Washington Collective", root, f"{g['intro']} Sotheby's International Realty agents in the Washington Collective.", "areas") + f"""
+<section class="area-hero{' area-hero--right' if g.get('align') == 'right' else ''}" style="--hero:url({e(g['image'])}); --focus:{e(g.get('focus','center'))}">
+  <div class="area-hero-copy wrap">
+    <p class="kicker"><a href="{root}areas.html">Areas we serve</a></p>
+    <h1>{'<br>'.join(g['title_lines']) if g.get('title_lines') else e(g['name'])}</h1>
+    <p class="lede">{e(g['intro'])}</p>
+  </div>
+  <p class="hero-caption">{e(g['caption'])}{credit}</p>
+</section>
+<section class="wrap group-body">
+  <ul class="area-list">{rows}</ul>
+  <aside class="group-map">{map_svg(g['name'])}</aside>
+</section>
+<section class="wrap group-next">
+  <p>Somewhere else in Washington?</p>
+  <nav aria-label="Other areas">{others}</nav>
+</section>
+""" + foot(root)
 
 def page_sales():
     cards = "".join(sale_card(s, "") for s in sales) or "<p>Sales coming soon.</p>"
@@ -305,6 +348,8 @@ def write(rel, s):
 write("index.html", page_home())
 write("team.html", page_team())
 write("areas.html", page_areas())
+for g in GROUP_DATA:
+    write(f"areas/{g['id']}.html", page_group(g))
 if sales:
     write("properties.html", page_sales())
 elif (ROOT / "properties.html").exists():
@@ -314,4 +359,4 @@ if agents_dir.exists():
     for f in agents_dir.glob("*.html"): f.unlink()
 for a in agents:
     write(f"agents/{a['id']}.html", page_agent(a))
-print(f"built {4 + len(agents)} pages ({len(agents)} agents, {len(regions)} regions, {len(sales)} sales, placeholders {'on' if SHOW_PH else 'off'})")
+print(f"built {4 + len(GROUP_DATA) + len(agents)} pages ({len(agents)} agents, {len(regions)} regions, {len(sales)} sales, placeholders {'on' if SHOW_PH else 'off'})")

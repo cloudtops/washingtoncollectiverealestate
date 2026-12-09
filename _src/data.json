@@ -263,5 +263,48 @@
       "agent": "val-burmester",
       "photo": null
     }
+  ],
+  "groups": [
+    {
+      "id": "puget-sound",
+      "name": "Puget Sound",
+      "image": "assets/img/areas/puget-sound.jpg",
+      "caption": "Seattle and Mount Rainier",
+      "credit": "Zhifei Zhou",
+      "focus": "center 60%",
+      "intro": "Seattle, the Eastside and the towns around the Sound, from Bainbridge and Kitsap down to Gig Harbor and Olympia."
+    },
+    {
+      "id": "north-sound-islands",
+      "name": "North Sound & Islands",
+      "image": "assets/img/areas/north-sound-islands.jpg",
+      "caption": "Patos Island Light and Mount Baker",
+      "credit": "Ryan Stone",
+      "focus": "center 45%",
+      "intro": "Bellingham, the Skagit Valley, the San Juans, Whidbey Island and Port Townsend.",
+      "align": "right",
+      "title_lines": [
+        "North Sound",
+        "&amp; Islands"
+      ]
+    },
+    {
+      "id": "central-washington",
+      "name": "Central Washington",
+      "image": "assets/img/areas/central-washington.jpg",
+      "caption": "Near Dry Falls",
+      "credit": "Theo Bickel",
+      "focus": "center 35%",
+      "intro": "The east side of the Cascades: Suncadia and Cle Elum, Leavenworth and Lake Chelan."
+    },
+    {
+      "id": "eastern-southwest",
+      "name": "Eastern & Southwest",
+      "image": "assets/img/areas/eastern-southwest.jpg",
+      "caption": "The Palouse",
+      "credit": "Dave Hoefler",
+      "focus": "center 55%",
+      "intro": "Spokane, the Tri-Cities and Walla Walla, plus Vancouver and Camas on the Columbia."
+    }
   ]
 }
