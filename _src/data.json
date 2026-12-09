@@ -1,0 +1,267 @@
+{
+  "_readme": "Edit this file, then run: python3 _src/build.py  (from the repo root). Set show_placeholders to false before launch so the sample agents and sales disappear.",
+  "show_placeholders": false,
+  "site": {
+    "name": "The Washington Collective",
+    "short": "Washington Collective",
+    "domain": "washingtoncollectiverealestate.com",
+    "hero_image": "assets/img/hero.jpg",
+    "contact": {
+      "name": "Val Burmester",
+      "phone": "425.652.2335",
+      "email": null,
+      "office": "15 Lake Street, Kirkland, WA 98033"
+    },
+    "hero_caption": "Mount Rainier"
+  },
+  "regions": [
+    {
+      "id": "seattle",
+      "group": "Puget Sound",
+      "name": "Seattle",
+      "lat": 47.61,
+      "lon": -122.33,
+      "line": "City neighborhoods from Queen Anne and Magnolia to Madison Park and West Seattle.",
+      "agents": []
+    },
+    {
+      "id": "eastside",
+      "group": "Puget Sound",
+      "name": "Kirkland & the Eastside",
+      "lat": 47.68,
+      "lon": -122.21,
+      "line": "Kirkland, Bellevue, Redmond, Woodinville and Mercer Island, along the east shore of Lake Washington.",
+      "agents": [
+        "val-burmester"
+      ]
+    },
+    {
+      "id": "kitsap",
+      "group": "Puget Sound",
+      "name": "Bainbridge Island & Kitsap",
+      "lat": 47.74,
+      "lon": -122.65,
+      "line": "Bainbridge, Poulsbo and the Kitsap Peninsula, a ferry ride west of Seattle.",
+      "agents": [
+        "sample-1"
+      ]
+    },
+    {
+      "id": "gig-harbor",
+      "group": "Puget Sound",
+      "name": "Gig Harbor & Tacoma",
+      "lat": 47.33,
+      "lon": -122.58,
+      "line": "Gig Harbor, Fox Island and the Key Peninsula, plus Tacoma across the Narrows.",
+      "agents": []
+    },
+    {
+      "id": "south-sound",
+      "group": "Puget Sound",
+      "name": "Olympia & the South Sound",
+      "lat": 47.04,
+      "lon": -122.9,
+      "line": "The state capital and the inlets at the southern end of Puget Sound.",
+      "agents": []
+    },
+    {
+      "id": "bellingham",
+      "group": "North Sound & Islands",
+      "name": "Bellingham",
+      "lat": 48.75,
+      "lon": -122.48,
+      "line": "Whatcom County, between the Cascades and Bellingham Bay.",
+      "agents": []
+    },
+    {
+      "id": "skagit",
+      "group": "North Sound & Islands",
+      "name": "Skagit Valley",
+      "lat": 48.42,
+      "lon": -122.33,
+      "line": "Mount Vernon, La Conner and Anacortes.",
+      "agents": []
+    },
+    {
+      "id": "san-juans",
+      "group": "North Sound & Islands",
+      "name": "San Juan Islands",
+      "lat": 48.53,
+      "lon": -123.02,
+      "line": "San Juan, Orcas and Lopez, reached by ferry from Anacortes.",
+      "agents": [
+        "sample-2"
+      ]
+    },
+    {
+      "id": "whidbey",
+      "group": "North Sound & Islands",
+      "name": "Whidbey Island",
+      "lat": 48.04,
+      "lon": -122.41,
+      "line": "Langley, Coupeville and Oak Harbor.",
+      "agents": []
+    },
+    {
+      "id": "olympic",
+      "group": "North Sound & Islands",
+      "name": "Port Townsend & the Olympic Peninsula",
+      "lat": 48.12,
+      "lon": -122.76,
+      "line": "Port Townsend, Sequim and Port Angeles.",
+      "agents": []
+    },
+    {
+      "id": "suncadia",
+      "group": "Central Washington",
+      "name": "Suncadia & Cle Elum",
+      "lat": 47.19,
+      "lon": -120.94,
+      "line": "Resort and mountain property on the east side of Snoqualmie Pass.",
+      "agents": []
+    },
+    {
+      "id": "leavenworth",
+      "group": "Central Washington",
+      "name": "Leavenworth",
+      "lat": 47.6,
+      "lon": -120.66,
+      "line": "The Wenatchee River valley at the foot of the Cascades.",
+      "agents": []
+    },
+    {
+      "id": "chelan",
+      "group": "Central Washington",
+      "name": "Lake Chelan",
+      "lat": 47.84,
+      "lon": -120.02,
+      "line": "Lakefront and vineyard property around Chelan and Manson.",
+      "agents": []
+    },
+    {
+      "id": "spokane",
+      "group": "Eastern & Southwest",
+      "name": "Spokane",
+      "lat": 47.66,
+      "lon": -117.43,
+      "line": "Spokane and the surrounding lakes in the Inland Northwest.",
+      "agents": [
+        "sample-3"
+      ]
+    },
+    {
+      "id": "tri-cities",
+      "group": "Eastern & Southwest",
+      "name": "Tri-Cities",
+      "lat": 46.21,
+      "lon": -119.14,
+      "line": "Kennewick, Pasco and Richland, where the Yakima, Snake and Columbia rivers meet.",
+      "agents": []
+    },
+    {
+      "id": "walla-walla",
+      "group": "Eastern & Southwest",
+      "name": "Walla Walla",
+      "lat": 46.06,
+      "lon": -118.34,
+      "line": "Wine country in the southeast corner of the state.",
+      "agents": []
+    },
+    {
+      "id": "vancouver",
+      "group": "Eastern & Southwest",
+      "name": "Vancouver & Camas",
+      "lat": 45.64,
+      "lon": -122.66,
+      "line": "Clark County, on the Columbia across from Portland.",
+      "agents": []
+    }
+  ],
+  "agents": [
+    {
+      "id": "val-burmester",
+      "name": "Val Burmester",
+      "title": "Global Real Estate Advisor, Broker",
+      "brokerage": "Realogics Sotheby's International Realty",
+      "office": "15 Lake Street, Kirkland, WA 98033",
+      "phone": "425.652.2335",
+      "email": null,
+      "photo": "assets/img/agents/val-burmester.jpg",
+      "license": null,
+      "bio": [
+        "Val leads the Washington Collective and is the first call for anyone buying or selling in the state. She's a Global Real Estate Advisor and Broker with Realogics Sotheby's International Realty, working out of the Kirkland office on Lake Street."
+      ]
+    },
+    {
+      "id": "sample-1",
+      "placeholder": true,
+      "name": "Agent Name",
+      "title": "Global Real Estate Advisor",
+      "brokerage": "Brokerage name",
+      "office": null,
+      "phone": null,
+      "email": null,
+      "photo": null,
+      "license": null,
+      "bio": [
+        "Sample agent. Replace with a real member or delete."
+      ]
+    },
+    {
+      "id": "sample-2",
+      "placeholder": true,
+      "name": "Agent Name",
+      "title": "Global Real Estate Advisor",
+      "brokerage": "Brokerage name",
+      "office": null,
+      "phone": null,
+      "email": null,
+      "photo": null,
+      "license": null,
+      "bio": [
+        "Sample agent. Replace with a real member or delete."
+      ]
+    },
+    {
+      "id": "sample-3",
+      "placeholder": true,
+      "name": "Agent Name",
+      "title": "Global Real Estate Advisor",
+      "brokerage": "Brokerage name",
+      "office": null,
+      "phone": null,
+      "email": null,
+      "photo": null,
+      "license": null,
+      "bio": [
+        "Sample agent. Replace with a real member or delete."
+      ]
+    }
+  ],
+  "sales": [
+    {
+      "placeholder": true,
+      "city": "City",
+      "price": "$0,000,000",
+      "note": "Sample sale",
+      "agent": "val-burmester",
+      "photo": null
+    },
+    {
+      "placeholder": true,
+      "city": "City",
+      "price": "$0,000,000",
+      "note": "Sample sale",
+      "agent": "val-burmester",
+      "photo": null
+    },
+    {
+      "placeholder": true,
+      "city": "City",
+      "price": "$0,000,000",
+      "note": "Sample sale",
+      "agent": "val-burmester",
+      "photo": null
+    }
+  ]
+}
