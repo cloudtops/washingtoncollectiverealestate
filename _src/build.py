@@ -74,11 +74,21 @@ def head(title, root, desc, page):
 <meta name="description" content="{e(desc)}">
 <link rel="preload" href="{root}assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}styles.css">
+<link rel="icon" type="image/png" sizes="32x32" href="{root}assets/img/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="{root}assets/img/brand/icon-512.png">
+<link rel="apple-touch-icon" href="{root}assets/img/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#0A2246">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Washington Collective">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="https://{SITE['domain']}/assets/img/brand/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="page-{page.split('.')[0] or 'home'}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <a class="wordmark" href="{root}index.html"><span>The</span> Washington Collective</a>
+  <a class="wordmark" href="{root}index.html"><img class="wordmark-mark" src="{root}assets/img/brand/wc-mark-white.png" alt="" width="62" height="40"><span class="wordmark-text"><span>The</span> Washington Collective</span></a>
   <nav class="nav" aria-label="Main">{nav}</nav>
   <a class="masthead-call" href="{tel(C['phone'])}">{e(C['phone'])}</a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
@@ -94,6 +104,7 @@ def foot(root):
 <footer class="footer">
   <div class="footer-grid">
     <div>
+      <img class="footer-logo" src="{root}assets/img/brand/wc-mark-white.png" alt="" width="124" height="80">
       <p class="footer-mark">The Washington Collective</p>
       <p>{e(C['name'])}<br><a href="{tel(C['phone'])}">{e(C['phone'])}</a><br>{email}{e(C['office'])}</p>
     </div>
