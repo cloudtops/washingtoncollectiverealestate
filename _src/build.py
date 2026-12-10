@@ -4,7 +4,11 @@
 Run from the repo root:  python3 _src/build.py
 Writes index.html, team.html, areas.html, areas/<group>.html, properties.html and agents/<id>.html.
 """
-import json, math, re, html
+import json, math, re, html, datetime
+try:
+    import markdown as _md
+except ImportError:
+    raise SystemExit("Missing the markdown package. Run: pip3 install markdown")
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,6 +34,29 @@ def group_url(gname, root):
 def region_url(r, root):
     return f"{group_url(r['group'], root)}#{r['id']}"
 
+# ---- journal posts (_src/posts/*.md) ----
+J = D.get("journal", {"name": "Journal", "slug": "journal", "intro": ""})
+def load_posts():
+    out = []
+    for f in sorted((ROOT / "_src/posts").glob("*.md")):
+        raw = f.read_text()
+        m = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S)
+        meta, body = ({}, raw) if not m else (dict(
+            (k.strip(), v.strip()) for k, v in (l.split(":", 1) for l in m.group(1).splitlines() if ":" in l)), m.group(2))
+        meta = {k: v[1:-1] if len(v) > 1 and v[0] == v[-1] and v[0] in "\"'" else v for k, v in meta.items()}
+        meta["draft"] = meta.get("draft", "false").lower() == "true"
+        if meta["draft"] and not SHOW_PH:
+            continue
+        meta["slug"] = f.stem
+        meta["html"] = _md.markdown(body, extensions=["extra"])
+        meta["dt"] = datetime.date.fromisoformat(meta.get("date", "2000-01-01"))
+        out.append(meta)
+    return sorted(out, key=lambda p: p["dt"], reverse=True)
+posts = load_posts()
+
+def nice_date(d):
+    return d.strftime("%B %-d, %Y")
+
 # ---- map geometry (shared with assets/js/wa-map.js) ----
 wa = (ROOT / "_src/wa-map.js").read_text()
 def num(k):
@@ -51,7 +78,13 @@ def tel(p):
     return "tel:+1" + re.sub(r"\D", "", p)
 
 # ---- shared chrome ----
-NAV = [("areas.html", "Areas"), ("team.html", "Agents")] + ([("properties.html", "Sales")] if sales else []) + [("index.html#contact", "Contact")]
+NAV = [("areas.html", "Areas"), ("team.html", "Agents"), (SITE["search_url"], "Search homes")] + ([("properties.html", "Sales")] if sales else []) + ([(J["slug"] + ".html", J["name"])] if posts else []) + [("index.html#contact", "Contact")]
+
+def href(h, root):
+    return h if h.startswith("http") else root + h
+
+def ext(h):
+    return ' target="_blank" rel="noopener"' if h.startswith("http") else ""
 
 def head(title, root, desc, page):
     cur = lambda h: " aria-current=page" if "#" not in h and h != "index.html" and h.split(".")[0] == page.split(".")[0].split("/")[0] else ""
@@ -62,8 +95,8 @@ def head(title, root, desc, page):
             parts.append(f'<div class="nav-drop"><a href="{root}{h}"{cur(h)} aria-haspopup="true">{t}</a><div class="nav-menu">{sub}<a class="nav-menu-all" href="{root}{h}">All areas</a></div></div>')
             mparts.append(f'<a href="{root}{h}">{t}</a><div class="mobile-sub">{sub}</div>')
         else:
-            parts.append(f'<a href="{root}{h}"{cur(h)}>{t}</a>')
-            mparts.append(f'<a href="{root}{h}">{t}</a>')
+            parts.append(f'<a href="{href(h, root)}"{ext(h)}{cur(h)}>{t}</a>')
+            mparts.append(f'<a href="{href(h, root)}"{ext(h)}>{t}</a>')
     nav, mnav = "".join(parts), "".join(mparts)
     return f"""<!doctype html>
 <html lang="en">
@@ -99,21 +132,35 @@ def head(title, root, desc, page):
 
 def foot(root):
     email = f'<a href="mailto:{e(C["email"])}">{e(C["email"])}</a><br>' if C.get("email") else ""
-    nav = "".join(f'<a href="{root}{h}">{t}</a>' for h, t in NAV)
+    nav = "".join(f'<a href="{href(h, root)}"{ext(h)}>{t}</a>' for h, t in NAV)
+    B = SITE.get("brokerage", {})
+    logo = ""
+    if B.get("logo") and (ROOT / B["logo"]).exists():
+        logo = f'<img class="footer-brokerage" src="{root}{e(B["logo"])}" alt="{e(B["name"])}">'
+    val = AG.get("val-burmester", {})
+    lic = [e(C["name"]) + (f' | WA License {e(val["license"])}' if val.get("license") else "")]
+    if B.get("name"):
+        lic.append(e(B["name"]) + (f' | WA License {e(B["license"])}' if B.get("license") else ""))
+    lic.append("Equal Housing Opportunity")
+    blurb = f'<p class="footer-blurb">{e(SITE["footer_blurb"])}</p>' if SITE.get("footer_blurb") else ""
     return f"""</main>
 <footer class="footer">
   <div class="footer-grid">
-    <div>
-      <img class="footer-logo" src="{root}assets/img/brand/wc-mark-white.png" alt="" width="124" height="80">
-      <p class="footer-mark">The Washington Collective</p>
-      <p>{e(C['name'])}<br><a href="{tel(C['phone'])}">{e(C['phone'])}</a><br>{email}{e(C['office'])}</p>
+    <div class="footer-about">
+      <img class="footer-logo" src="{root}assets/img/brand/wc-mark-white.png" alt="The Washington Collective" width="124" height="80">
+      {blurb}
+      {logo}
     </div>
-    <nav class="footer-nav" aria-label="Footer">{nav}</nav>
+    <div class="footer-side">
+      <p class="footer-label">Contact</p>
+      <p class="footer-contact">{e(C['name'])}<br><a href="{tel(C['phone'])}">{e(C['phone'])}</a><br>{email}{e(C['office'])}</p>
+      <nav class="footer-nav" aria-label="Footer">{nav}</nav>
+    </div>
   </div>
   <div class="legal">
-    <p>The Washington Collective is a group of independent real estate agents affiliated with Sotheby's International Realty. This is not the official website of Sotheby's International Realty.</p>
-    <p>Sotheby's International Realty® is a registered trademark, used with permission. Each office is independently owned and operated. Equal Housing Opportunity.</p>
-    <p>© <span data-year>2026</span> The Washington Collective. Information deemed reliable but not guaranteed.</p>
+    <p>© <span data-year>2026</span> The Washington Collective. Sotheby's International Realty® is a registered trademark licensed to Sotheby's International Realty Affiliates LLC. Each office is independently owned and operated.</p>
+    <p>This is not the official website of Sotheby's International Realty, Inc., which makes no representation or warranty about the information on it, including its accuracy or completeness. Information deemed reliable but not guaranteed.</p>
+    <p class="legal-lic">{' · '.join(lic)}</p>
   </div>
 </footer>
 <script src="{root}main.js" defer></script>
@@ -200,7 +247,7 @@ def page_home():
   <div class="hero-copy">
     <h1>Buying or selling in Washington?<br><em>Start with one call.</em></h1>
     <p class="lede">We're Sotheby's International Realty agents spread across the state. Tell {e(first)} where you're looking and she'll connect you with the member who works there.</p>
-    <p class="hero-actions"><a class="hero-call" href="{tel(C['phone'])}">{e(first)} &nbsp;{e(C['phone'])}</a><a class="hero-find" href="#map">Find an agent by area</a></p>
+    <p class="hero-actions"><a class="hero-call" href="{tel(C['phone'])}">{e(first)} &nbsp;{e(C['phone'])}</a><a class="hero-find" href="#map">Find an agent by area</a><a class="hero-find" href="{e(SITE['search_url'])}" target="_blank" rel="noopener">Search homes for sale</a></p>
   </div>
   {hero_cap}
 </section>
@@ -341,6 +388,40 @@ def page_group(g):
 </section>
 """ + foot(root)
 
+def post_card(p, root):
+    img = f'<div class="post-card-photo"><img src="{root}{e(p["image"])}" alt="" loading="lazy"></div>' if p.get("image") else ""
+    return f"""<a class="post-card{' is-placeholder' if p['draft'] else ''}" href="{root}{J['slug']}/{p['slug']}.html">
+  {img}
+  <p class="post-date">{nice_date(p['dt'])}</p>
+  <h2>{e(p.get('title',''))}</h2>
+  <p>{e(p.get('excerpt',''))}</p>
+</a>"""
+
+def page_journal():
+    cards = "".join(post_card(p, "") for p in posts)
+    return head(f"{J['name']} | The Washington Collective", "", J.get("intro", ""), J["slug"] + ".html") + f"""
+<section class="page-head wrap">
+  <h1>{e(J['name'])}</h1>
+  <p class="lede">{e(J.get('intro',''))}</p>
+</section>
+<section class="wrap post-grid">{cards}</section>
+""" + foot("")
+
+def page_post(p):
+    root = "../"
+    img = f'<figure class="post-hero"><img src="{root}{e(p["image"])}" alt=""></figure>' if p.get("image") else ""
+    by = f' · {e(p["author"])}' if p.get("author") else ""
+    return head(f"{p.get('title','')} | {J['name']}", root, p.get("excerpt", ""), J["slug"]) + f"""
+<article class="post wrap{' is-placeholder' if p['draft'] else ''}">
+  <p class="kicker"><a href="{root}{J['slug']}.html">{e(J['name'])}</a></p>
+  <h1>{e(p.get('title',''))}</h1>
+  <p class="post-meta">{nice_date(p['dt'])}{by}</p>
+  {img}
+  <div class="post-body">{p['html']}</div>
+  <p class="post-cta">Questions about your part of Washington? <a href="{tel(C['phone'])}">Call {e(C['name'].split()[0])}, {e(C['phone'])}</a></p>
+</article>
+""" + foot(root)
+
 def page_sales():
     cards = "".join(sale_card(s, "") for s in sales) or "<p>Sales coming soon.</p>"
     return head("Sales | The Washington Collective", "", "Notable sales by members of the Washington Collective.", "properties.html") + f"""
@@ -365,9 +446,18 @@ if sales:
     write("properties.html", page_sales())
 elif (ROOT / "properties.html").exists():
     (ROOT / "properties.html").unlink()
+jdir = ROOT / J["slug"]
+if jdir.exists():
+    for f in jdir.glob("*.html"): f.unlink()
+if posts:
+    write(J["slug"] + ".html", page_journal())
+    for p in posts:
+        write(f"{J['slug']}/{p['slug']}.html", page_post(p))
+elif (ROOT / (J["slug"] + ".html")).exists():
+    (ROOT / (J["slug"] + ".html")).unlink()
 agents_dir = ROOT / "agents"
 if agents_dir.exists():
     for f in agents_dir.glob("*.html"): f.unlink()
 for a in agents:
     write(f"agents/{a['id']}.html", page_agent(a))
-print(f"built {4 + len(GROUP_DATA) + len(agents)} pages ({len(agents)} agents, {len(regions)} regions, {len(sales)} sales, placeholders {'on' if SHOW_PH else 'off'})")
+print(f"built {4 + len(GROUP_DATA) + len(agents)} pages ({len(agents)} agents, {len(regions)} regions, {len(sales)} sales, {len(posts)} posts, placeholders {'on' if SHOW_PH else 'off'})")

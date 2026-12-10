@@ -12,7 +12,14 @@
       "email": "val.burmester@rsir.com",
       "office": "15 Lake Street, Kirkland, WA 98033"
     },
-    "hero_caption": "Mount Rainier"
+    "hero_caption": "Mount Rainier",
+    "search_url": "https://www.rsir.com/homes-for-sale/",
+    "footer_blurb": "A group of Sotheby's International Realty agents working across Washington, from the San Juans to the Palouse. Call Val, tell her where you're headed, and she'll put you with the member who knows that market. List with any of us and your home reaches every agent in the Collective.",
+    "brokerage": {
+      "name": "Realogics Sotheby's International Realty",
+      "license": null,
+      "logo": "assets/img/brand/rsir-lockup-white.png"
+    }
   },
   "regions": [
     {
@@ -306,5 +313,10 @@
       "focus": "center 55%",
       "intro": "Spokane, the Tri-Cities and Walla Walla, plus Vancouver and Camas on the Columbia."
     }
-  ]
+  ],
+  "journal": {
+    "name": "Field Notes",
+    "slug": "notes",
+    "intro": "A short post from the Collective each month on what's happening in Washington real estate."
+  }
 }

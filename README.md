@@ -7,6 +7,13 @@ Static site for washingtoncollectiverealestate.com. Deploys as-is on Vercel (no 
 2. Run `python3 _src/build.py` from the repo root.
 3. Commit the regenerated HTML.
 
+## Field Notes (monthly post)
+- Posts live in `_src/posts/` as Markdown, one file per post named `YYYY-MM-short-title.md`. Copy `2027-01-sample.md` to start one.
+- Front matter: title, date (YYYY-MM-DD), author, excerpt, image (optional), draft (true/false).
+- The section and its menu link only appear once there's a post with `draft: false`.
+- The section name is `journal.name` in data.json (and `journal.slug` for the URL).
+- The build needs the markdown package once: `pip3 install markdown`.
+
 ## Notes
 - Placeholders are off for launch. Set `"show_placeholders": true` to preview layout with sample agents and sales.
 - The Sales page and the homepage sales section only appear once `sales` has real entries. The Agents figure appears once there are 3+ agents.
