@@ -1,4 +1,4 @@
-# The Washington Collective
+# Washington SIRcle
 
 Static site for washingtoncollectiverealestate.com. Deploys as-is on Vercel (no build step on the server).
 

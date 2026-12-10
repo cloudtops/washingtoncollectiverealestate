@@ -1,7 +1,7 @@
 ---
 title: "Selling in Winter: Should You Wait for Spring?"
 date: 2026-12-29
-author: The Washington Collective
+author: Washington SIRcle
 excerpt: Fewer homes come on the market in December, but buyers don't disappear at the same rate. Here's how to decide whether to list now or wait.
 image: assets/img/areas/north-sound-islands.jpg
 draft: true
@@ -43,7 +43,7 @@ So a winter listing faces less competition, and the buyers still out in December
 
 If your home photographs and shows well and you're ready to move, winter is a reasonable time to sell. You'll have fewer competing homes, and the buyers who are out are likely to act. If your home's appeal is mostly outdoors, or your timing is flexible, getting ready now and listing in late winter or early spring is a sound plan too.
 
-Every part of Washington moves on its own schedule, so the answer in Kitsap may differ from the answer near Lake Chelan. Call Val Burmester at [425.652.2335](tel:+14256522335) and she'll connect you with the Collective member who knows your market.
+Every part of Washington moves on its own schedule, so the answer in Kitsap may differ from the answer near Lake Chelan. Call Val Burmester at [425.652.2335](tel:+14256522335) and she'll connect you with the SIRcle member who knows your market.
 
 ---
 

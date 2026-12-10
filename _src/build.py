@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Washington Collective site from _src/data.json.
+"""Builds the Washington SIRcle site from _src/data.json.
 
 Run from the repo root:  python3 _src/build.py
 Writes index.html, team.html, areas.html, areas/<group>.html, properties.html and agents/<id>.html.
@@ -112,7 +112,7 @@ def head(title, root, desc, page):
 <link rel="apple-touch-icon" href="{root}assets/img/brand/apple-touch-icon.png">
 <meta name="theme-color" content="#0A2246">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="The Washington Collective">
+<meta property="og:site_name" content="Washington SIRcle">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="https://{SITE['domain']}/assets/img/brand/og-image.jpg">
@@ -121,7 +121,7 @@ def head(title, root, desc, page):
 <body class="page-{page.split('.')[0] or 'home'}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <a class="wordmark" href="{root}index.html"><img class="wordmark-mark" src="{root}assets/img/brand/wc-mark-white.png" alt="" width="62" height="40"><span class="wordmark-text"><span>The</span> Washington Collective</span></a>
+  <a class="wordmark" href="{root}index.html"><img class="wordmark-mark" src="{root}assets/img/brand/ws-mark-white.png" alt="" width="62" height="40"><span class="wordmark-text">Washington <span>SIR</span>cle</span></a>
   <nav class="nav" aria-label="Main">{nav}</nav>
   <a class="masthead-call" href="{tel(C['phone'])}">{e(C['phone'])}</a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
@@ -147,7 +147,7 @@ def foot(root):
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-about">
-      <img class="footer-logo" src="{root}assets/img/brand/wc-mark-white.png" alt="The Washington Collective" width="124" height="80">
+      <img class="footer-logo" src="{root}assets/img/brand/ws-mark-white.png" alt="Washington SIRcle" width="124" height="80">
       {blurb}
       {logo}
     </div>
@@ -158,7 +158,7 @@ def foot(root):
     </div>
   </div>
   <div class="legal">
-    <p>© <span data-year>2026</span> The Washington Collective. Sotheby's International Realty® is a registered trademark licensed to Sotheby's International Realty Affiliates LLC. Each office is independently owned and operated.</p>
+    <p>© <span data-year>2026</span> Washington SIRcle. Sotheby's International Realty® is a registered trademark licensed to Sotheby's International Realty Affiliates LLC. Each office is independently owned and operated.</p>
     <p>This is not the official website of Sotheby's International Realty, Inc., which makes no representation or warranty about the information on it, including its accuracy or completeness. Information deemed reliable but not guaranteed.</p>
     <p class="legal-lic">{' · '.join(lic)}</p>
   </div>
@@ -214,7 +214,7 @@ def map_svg(only=None):
             f'<g class="pin {has}" data-region="{r["id"]}" transform="translate({x} {y})" tabindex="0" role="button" aria-label="{e(r["name"])}">'
             f'<circle class="pin-halo" r="16"/><circle class="pin-dot" r="6.5"/></g>'
         )
-    return f"""<svg class="wa-map" viewBox="-20 -20 {MW+40} {MH+40}" role="img" aria-label="Map of Washington State with the regions the Collective covers">
+    return f"""<svg class="wa-map" viewBox="-20 -20 {MW+40} {MH+40}" role="img" aria-label="Map of Washington State with the regions the SIRcle covers">
   <path class="wa-state" d="{STATE}"/>
   <path class="wa-counties" d="{COUNTIES}"/>
   {''.join(pins)}
@@ -241,7 +241,7 @@ def page_home():
     sales_html = "".join(sale_card(s, "") for s in sales[:3])
     hero_style = f' style="--hero:url({e(SITE["hero_image"])})"' if SITE.get("hero_image") else ""
     hero_cap = f'<p class="hero-caption">{e(SITE["hero_caption"])}</p>' if SITE.get("hero_caption") else ""
-    return head("The Washington Collective | Sotheby's International Realty agents across Washington", "",
+    return head("Washington SIRcle | Sotheby's International Realty agents across Washington", "",
                 "One call connects you with a Sotheby's International Realty agent who works the part of Washington you're buying or selling in.", "index.html") + f"""
 <section class="hero"{hero_style}>
   <div class="hero-copy">
@@ -255,7 +255,7 @@ def page_home():
 <section class="intro wrap">
   <div class="intro-copy">
     <h2>A referral network, not a brokerage.</h2>
-    <p>Each member is a full-time agent with their own Sotheby's International Realty office. Moving from Seattle to Spokane, or selling a place on Lake Chelan while you buy on Bainbridge? You deal with one person who already knows the agents on both ends, and your listing gets in front of every member of the Collective.</p>
+    <p>Each member is a full-time agent with their own Sotheby's International Realty office. Moving from Seattle to Spokane, or selling a place on Lake Chelan while you buy on Bainbridge? You deal with one person who already knows the agents on both ends, and your listing gets in front of every member of the SIRcle.</p>
     <a class="text-link" href="team.html">Meet the agents</a>
   </div>
   <dl class="figures">
@@ -295,7 +295,7 @@ def page_home():
   {portrait(AG.get('val-burmester', {'name': C['name']}), '', 'portrait portrait-lg')}
   <div>
     <h2>Start with {e(first)}.</h2>
-    <p>{e(C['name'])} runs the Collective and takes every first call. She'll ask what you're after and where, then introduce you to the right member.</p>
+    <p>{e(C['name'])} runs the SIRcle and takes every first call. She'll ask what you're after and where, then introduce you to the right member.</p>
     <p class="contact-lines"><a href="{tel(C['phone'])}">{e(C['phone'])}</a>{'<br><a href="mailto:'+e(C['email'])+'">'+e(C['email'])+'</a>' if C.get('email') else ''}</p>
   </div>
 </section>
@@ -303,7 +303,7 @@ def page_home():
 
 def page_team():
     cards = "".join(agent_card(a, "") for a in agents)
-    return head("Agents | The Washington Collective", "", "The Sotheby's International Realty agents in the Washington Collective.", "team.html") + f"""
+    return head("Agents | Washington SIRcle", "", "The Sotheby's International Realty agents in the Washington SIRcle.", "team.html") + f"""
 <section class="page-head wrap">
   <h1>The agents</h1>
   <p class="lede">Full-time Sotheby's International Realty agents, each working their own corner of Washington.</p>
@@ -320,7 +320,7 @@ def page_agent(a):
     if a.get("email"): lines.append(f'<a href="mailto:{e(a["email"])}">{e(a["email"])}</a>')
     if a.get("office"): lines.append(e(a["office"]))
     if a.get("license"): lines.append(f'License {e(a["license"])}')
-    return head(f"{a['name']} | The Washington Collective", "../", f"{a['name']}, {a['brokerage']}.", "agent") + f"""
+    return head(f"{a['name']} | Washington SIRcle", "../", f"{a['name']}, {a['brokerage']}.", "agent") + f"""
 <article class="bio wrap{ph_class(a)}">
   {portrait(a, '../', 'portrait portrait-xl')}
   <div class="bio-body">
@@ -330,7 +330,7 @@ def page_agent(a):
     <div class="bio-text">{bio}</div>
     <div class="bio-side">
       <h2>Areas</h2><ul>{rlinks}</ul>
-      <h2>Contact</h2><p>{'<br>'.join(lines) or 'Through the Collective: <a href="'+tel(C['phone'])+'">'+e(C['phone'])+'</a>'}</p>
+      <h2>Contact</h2><p>{'<br>'.join(lines) or 'Through the SIRcle: <a href="'+tel(C['phone'])+'">'+e(C['phone'])+'</a>'}</p>
     </div>
   </div>
 </article>
@@ -356,7 +356,7 @@ def page_areas():
   <h2>{e(g['name'])}</h2>
   <p>{e(towns)}</p>
 </a>"""
-    return head("Areas we serve | The Washington Collective", "", "Regions of Washington State covered by the Washington Collective.", "areas.html") + f"""
+    return head("Areas we serve | Washington SIRcle", "", "Regions of Washington State covered by the Washington SIRcle.", "areas.html") + f"""
 <section class="page-head wrap">
   <h1>Areas we serve</h1>
   <p class="lede">From the San Juans to Walla Walla. If you don't see your town, call anyway; someone in the network will know it.</p>
@@ -369,7 +369,7 @@ def page_group(g):
     rows = "".join(area_item(r, root) for r in regions if r["group"] == g["name"])
     others = "".join(f'<a href="{group_url(o["name"], root)}">{e(o["name"])}</a>' for o in GROUP_DATA if o["id"] != g["id"])
     credit = f'<span class="credit">Photo: {e(g["credit"])} / Unsplash</span>' if g.get("credit") else ""
-    return head(f"{g['name']} | The Washington Collective", root, f"{g['intro']} Sotheby's International Realty agents in the Washington Collective.", "areas") + f"""
+    return head(f"{g['name']} | Washington SIRcle", root, f"{g['intro']} Sotheby's International Realty agents in the Washington SIRcle.", "areas") + f"""
 <section class="area-hero{' area-hero--right' if g.get('align') == 'right' else ''}" style="--hero:url({e(g['image'])}); --focus:{e(g.get('focus','center'))}">
   <div class="area-hero-copy wrap">
     <p class="kicker"><a href="{root}areas.html">Areas we serve</a></p>
@@ -399,7 +399,7 @@ def post_card(p, root):
 
 def page_journal():
     cards = "".join(post_card(p, "") for p in posts)
-    return head(f"{J['name']} | The Washington Collective", "", J.get("intro", ""), J["slug"] + ".html") + f"""
+    return head(f"{J['name']} | Washington SIRcle", "", J.get("intro", ""), J["slug"] + ".html") + f"""
 <section class="page-head wrap">
   <h1>{e(J['name'])}</h1>
   <p class="lede">{e(J.get('intro',''))}</p>
@@ -424,7 +424,7 @@ def page_post(p):
 
 def page_sales():
     cards = "".join(sale_card(s, "") for s in sales) or "<p>Sales coming soon.</p>"
-    return head("Sales | The Washington Collective", "", "Notable sales by members of the Washington Collective.", "properties.html") + f"""
+    return head("Sales | Washington SIRcle", "", "Notable sales by members of the Washington SIRcle.", "properties.html") + f"""
 <section class="page-head wrap">
   <h1>Sales</h1>
   <p class="lede">A selection of homes our members have represented.</p>

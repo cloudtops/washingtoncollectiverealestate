@@ -1,4 +1,4 @@
-// The Washington Collective
+// Washington SIRcle
 (function () {
   // year
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });

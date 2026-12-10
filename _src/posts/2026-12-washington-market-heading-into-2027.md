@@ -1,7 +1,7 @@
 ---
 title: Where Washington's Housing Market Stands Heading Into 2027
 date: 2026-12-15
-author: The Washington Collective
+author: Washington SIRcle
 excerpt: More homes for sale, fewer sales, mortgage rates back above 7%, and very different conditions depending on which side of the Cascades you're on.
 image: assets/img/areas/puget-sound.jpg
 draft: true
@@ -73,7 +73,7 @@ Nobody can promise that. Rates were above 7% at the start of December and about 
 
 ## Thinking about a move within Washington?
 
-Call Val Burmester at [425.652.2335](tel:+14256522335). She'll ask where you're headed and connect you with a Collective member who works that market.
+Call Val Burmester at [425.652.2335](tel:+14256522335). She'll ask where you're headed and connect you with a SIRcle member who works that market.
 
 ---
 

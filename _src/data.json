@@ -2,9 +2,9 @@
   "_readme": "Edit this file, then run: python3 _src/build.py  (from the repo root). Set show_placeholders to false before launch so the sample agents and sales disappear.",
   "show_placeholders": false,
   "site": {
-    "name": "The Washington Collective",
-    "short": "Washington Collective",
-    "domain": "washingtoncollectiverealestate.com",
+    "name": "Washington SIRcle",
+    "short": "Washington SIRcle",
+    "domain": "washingtonsircle.com",
     "hero_image": "assets/img/hero.jpg",
     "contact": {
       "name": "Val Burmester",
@@ -14,7 +14,7 @@
     },
     "hero_caption": "Mount Rainier",
     "search_url": "https://www.rsir.com/homes-for-sale/",
-    "footer_blurb": "A group of Sotheby's International Realty agents working across Washington, from the San Juans to the Palouse. Call Val, tell her where you're headed, and she'll put you with the member who knows that market. List with any of us and your home reaches every agent in the Collective.",
+    "footer_blurb": "A group of Sotheby's International Realty agents working across Washington, from the San Juans to the Palouse. Call Val, tell her where you're headed, and she'll put you with the member who knows that market. List with any of us and your home reaches every agent in the SIRcle.",
     "brokerage": {
       "name": "Realogics Sotheby's International Realty",
       "license": null,
@@ -196,7 +196,7 @@
       "photo": "assets/img/agents/val-burmester.jpg",
       "license": null,
       "bio": [
-        "Val leads the Washington Collective and is the first call for anyone buying or selling in the state. She's a Global Real Estate Advisor and Broker with Realogics Sotheby's International Realty, working out of the Kirkland office on Lake Street."
+        "Val leads the Washington SIRcle and is the first call for anyone buying or selling in the state. She's a Global Real Estate Advisor and Broker with Realogics Sotheby's International Realty, working out of the Kirkland office on Lake Street."
       ]
     },
     {
@@ -317,6 +317,6 @@
   "journal": {
     "name": "Field Notes",
     "slug": "notes",
-    "intro": "A short post from the Collective each month on what's happening in Washington real estate."
+    "intro": "A short post from the SIRcle each month on what's happening in Washington real estate."
   }
 }
