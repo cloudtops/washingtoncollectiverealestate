@@ -19,7 +19,8 @@
       "name": "Realogics Sotheby's International Realty",
       "license": null,
       "logo": "assets/img/brand/rsir-lockup-white.png"
-    }
+    },
+    "noindex": true
   },
   "regions": [
     {

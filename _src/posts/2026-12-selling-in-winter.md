@@ -1,10 +1,10 @@
 ---
 title: "Selling in Winter: Should You Wait for Spring?"
-date: 2026-12-29
+date: 2026-12-10
 author: Washington SIRcle
 excerpt: Fewer homes come on the market in December, but buyers don't disappear at the same rate. Here's how to decide whether to list now or wait.
 image: assets/img/areas/north-sound-islands.jpg
-draft: true
+draft: false
 ---
 
 Most people assume nobody buys a house in December. The numbers say otherwise. Activity does slow down, but sellers pull back faster than buyers do, and that gap is worth understanding before you decide to wait until spring.

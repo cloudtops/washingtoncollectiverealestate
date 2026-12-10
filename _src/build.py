@@ -51,7 +51,7 @@ def load_posts():
         meta["html"] = _md.markdown(body, extensions=["extra"])
         meta["dt"] = datetime.date.fromisoformat(meta.get("date", "2000-01-01"))
         out.append(meta)
-    return sorted(out, key=lambda p: p["dt"], reverse=True)
+    return sorted(out, key=lambda p: (p["dt"], p["slug"]), reverse=True)
 posts = load_posts()
 
 def nice_date(d):
@@ -104,7 +104,7 @@ def head(title, root, desc, page):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
-<meta name="description" content="{e(desc)}">
+<meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex, nofollow">' if SITE.get('noindex') else ''}
 <link rel="preload" href="{root}assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}styles.css">
 <link rel="icon" type="image/png" sizes="32x32" href="{root}assets/img/brand/favicon-32.png">
@@ -438,6 +438,7 @@ def write(rel, s):
     p.write_text(s)
 
 write("index.html", page_home())
+write("robots.txt", "User-agent: *\nDisallow: /\n" if SITE.get("noindex") else f"User-agent: *\nAllow: /\n")
 write("team.html", page_team())
 write("areas.html", page_areas())
 for g in GROUP_DATA:

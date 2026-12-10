@@ -14,6 +14,9 @@ Static site for washingtoncollectiverealestate.com. Deploys as-is on Vercel (no 
 - The section name is `journal.name` in data.json (and `journal.slug` for the URL).
 - The build needs the markdown package once: `pip3 install markdown`.
 
+## Launch switch
+- `site.noindex` in data.json is `true` while Val reviews: every page carries a noindex tag and robots.txt blocks crawlers. Set it to `false` and rebuild at launch.
+
 ## Notes
 - Placeholders are off for launch. Set `"show_placeholders": true` to preview layout with sample agents and sales.
 - The Sales page and the homepage sales section only appear once `sales` has real entries. The Agents figure appears once there are 3+ agents.

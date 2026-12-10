@@ -1,10 +1,10 @@
 ---
 title: Where Washington's Housing Market Stands Heading Into 2027
-date: 2026-12-15
+date: 2026-12-10
 author: Washington SIRcle
 excerpt: More homes for sale, fewer sales, mortgage rates back above 7%, and very different conditions depending on which side of the Cascades you're on.
 image: assets/img/areas/puget-sound.jpg
-draft: true
+draft: false
 ---
 
 Washington doesn't have one housing market. A condo in Seattle, a cabin near Cle Elum and a house in Spokane are moving at very different speeds right now, and a statewide average hides most of that. Here's where things stood at the end of November, region by region, using the latest published numbers.
